@@ -1,12 +1,15 @@
 # Building
 
-This is a simple and dirty (very dirty) build script to produce the Tomighty app package
-from the command line.
+The build script compiles the native macOS app from source using Xcode.
 
 ## Running
 
-Simply run build.sh from the build directory. Build artifacts should appear in the `target`
-directory. Existing build artifacts must be deleted before running again.
+From the repository root, run `./build/build.sh`. The app target uses Apple system
+frameworks and builds without CocoaPods. The script builds for the Mac's current
+architecture and ad hoc signs `build/target/Tomighty.app` for local use.
+
+If Xcode stalls at `ClangStatCache`, retry with
+`./build/build.sh SDK_STAT_CACHE_ENABLE=NO`.
 
 ## Packaging
 * Update package.sh to change the VERSION variable to the correct version.
@@ -14,5 +17,4 @@ directory. Existing build artifacts must be deleted before running again.
 
 ## Other Notes
 
-Right now this doesn't update any application properties before running. Properties (such as version)
-need to updated manually before running
+Update application properties such as the version before making a release.
